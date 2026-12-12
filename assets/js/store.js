@@ -1,17 +1,35 @@
 
 /*
- * HubSmart data store.
- * Updated defaults: 10 projects.
+ * HubSmart Data Store
+ * 11 website projects + Android apps
  * Admin edits are saved to localStorage and override defaults.
  */
+
 (function () {
   'use strict';
 
   var KEY = 'hubsmart.projects.v1';
   var APPS_KEY = 'hubsmart.apps.v1';
 
-  /* ===== PASTE AREA: replace from here to the line "// ===== END PASTE AREA" with Copy as code ===== */
-  var APP_DEFAULTS = [];
+  /* =========================================
+     DEFAULT ANDROID APPLICATIONS
+  ========================================= */
+
+  var APP_DEFAULTS = [
+    {
+      id: 'amxja0at4',
+      name: 'PennyTrack',
+      description: 'PennyTrack is a native, offline-first personal finance Android app.',
+      version: '1.0.0',
+      size: '21 MB',
+      url: 'https://github.com/aquin-anil/money-tracker/releases/download/1.0.0/PennyTrack-debug.apk',
+      updatedAt: 1797011094711
+    }
+  ];
+
+  /* =========================================
+     DEFAULT WEBSITE PROJECTS
+  ========================================= */
 
   var DEFAULTS = [
     {
@@ -88,25 +106,36 @@
     },
     {
       id: 'pmxbxy0gt',
-      name: 'python study',
+      name: 'Python Study',
       category: 'Learning',
       description: 'Learn Python programming from basics to advanced concepts through simple lessons, practical examples, and hands-on coding exercises.',
       url: 'https://pythonstduys2.vercel.app',
       featured: false,
-      previewType: 'bot-gen'
+      previewType: 'python-master'
     },
     {
       id: 'pmxby0gmb',
       name: 'Full Stack Development',
       category: 'Learning',
-      description: 'Learn frontend and backend development, including HTML, CSS, JavaScript, React, Node.js, databases, and real-world projects to become a full-stack developer',
+      description: 'Learn frontend and backend development, including HTML, CSS, JavaScript, React, Node.js, databases, and real-world projects to become a full-stack developer.',
       url: 'https://full-stackk.vercel.app',
       featured: false,
       previewType: 'python-master'
+    },
+    {
+      id: 'pmxja5p29',
+      name: 'OpenTools',
+      category: 'Developer Tool',
+      description: 'Free online tools for files, images, text, developers and everyday tasks. No login. No subscriptions. Just useful tools.',
+      url: 'https://opentools-one.vercel.app',
+      featured: false,
+      previewType: 'generic'
     }
   ];
 
-  // ===== END PASTE AREA
+  /* =========================================
+     PROJECT PREVIEW MOTIFS
+  ========================================= */
 
   var MOTIFS = [
     ['portfolio', 'Monogram'],
@@ -122,9 +151,14 @@
     ['generic', 'Dot grid']
   ];
 
+  /* =========================================
+     URL VALIDATION
+  ========================================= */
+
   function safeUrl(u) {
     try {
       var p = new URL(String(u).trim());
+
       return /^https?:$/.test(p.protocol)
         ? p.href.replace(/\/$/, '')
         : '';
@@ -132,6 +166,10 @@
       return '';
     }
   }
+
+  /* =========================================
+     PROJECT NORMALIZATION
+  ========================================= */
 
   function clean(p, i) {
     if (!p || typeof p !== 'object') return null;
@@ -165,6 +203,10 @@
     return out.length ? out : null;
   }
 
+  /* =========================================
+     PROJECT STORAGE
+  ========================================= */
+
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
@@ -175,7 +217,7 @@
         if (parsed) return parsed;
       }
     } catch (e) {
-      // Private mode or invalid JSON: use defaults.
+      // Use defaults if storage is unavailable.
     }
 
     return normalize(DEFAULTS);
@@ -206,18 +248,27 @@
 
   function isCustomised() {
     try {
-      return !!(localStorage.getItem(KEY) || localStorage.getItem(APPS_KEY));
+      return !!(
+        localStorage.getItem(KEY) ||
+        localStorage.getItem(APPS_KEY)
+      );
     } catch (e) {
       return false;
     }
   }
 
+  /* =========================================
+     ANDROID APPLICATION STORAGE
+  ========================================= */
 
-  /* ---------- Android apps ---------- */
   function cleanApp(a, i) {
     if (!a || typeof a !== 'object') return null;
-    var url = safeUrl(a.url), name = String(a.name || '').trim();
+
+    var url = safeUrl(a.url);
+    var name = String(a.name || '').trim();
+
     if (!name || !url) return null;
+
     return {
       id: String(a.id || ('a' + Date.now().toString(36) + i)),
       name: name.slice(0, 80),
@@ -228,25 +279,56 @@
       updatedAt: Number(a.updatedAt) || 0
     };
   }
+
   function normalizeApps(list) {
-    return Array.isArray(list) ? list.map(cleanApp).filter(Boolean) : null;
+    return Array.isArray(list)
+      ? list.map(cleanApp).filter(Boolean)
+      : null;
   }
+
   function loadApps() {
     try {
       var raw = localStorage.getItem(APPS_KEY);
-      if (raw) { var p = normalizeApps(JSON.parse(raw)); if (p) return p; }
-    } catch (e) { /* use defaults */ }
+
+      if (raw) {
+        var parsed = normalizeApps(JSON.parse(raw));
+
+        if (parsed !== null) return parsed;
+      }
+    } catch (e) {
+      // Use default applications.
+    }
+
     return normalizeApps(APP_DEFAULTS) || [];
   }
+
   function saveApps(list) {
     var n = normalizeApps(list);
-    if (!n) throw new Error('Nothing valid to save');
+
+    if (!n) {
+      throw new Error('Invalid application list');
+    }
+
     localStorage.setItem(APPS_KEY, JSON.stringify(n));
+
     return n;
   }
+
+  /* =========================================
+     APPLICATION DOWNLOAD BUTTON
+  ========================================= */
+
   function appButton(url) {
-    return /(^|\.)play\.google\.com$/.test(host(url)) ? 'Get on Google Play' : 'Download APK';
+    var h = host(url);
+
+    return /(^|\.)play\.google\.com$/.test(h)
+      ? 'Get on Google Play'
+      : 'Download APK';
   }
+
+  /* =========================================
+     DOMAIN UTILITIES
+  ========================================= */
 
   function host(url) {
     try {
@@ -264,6 +346,10 @@
       : h.join('.');
   }
 
+  /* =========================================
+     HTML ESCAPING
+  ========================================= */
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return {
@@ -276,23 +362,40 @@
     });
   }
 
+  /* =========================================
+     UTILITIES
+  ========================================= */
+
   function pad(n) {
     return String(n).padStart(2, '0');
   }
 
+  /* =========================================
+     PUBLIC HUBSMART API
+  ========================================= */
+
   window.HubStore = {
     KEY: KEY,
+    APPS_KEY: APPS_KEY,
+
     DEFAULTS: DEFAULTS,
+    APP_DEFAULTS: APP_DEFAULTS,
     MOTIFS: MOTIFS,
+
+    // Website projects
     load: load,
+    save: save,
+    reset: reset,
+    normalize: normalize,
+
+    // Android applications
     loadApps: loadApps,
     saveApps: saveApps,
     normalizeApps: normalizeApps,
     appButton: appButton,
-    save: save,
-    reset: reset,
+
+    // Utilities
     isCustomised: isCustomised,
-    normalize: normalize,
     safeUrl: safeUrl,
     host: host,
     rootDomain: rootDomain,
