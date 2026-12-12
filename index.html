@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HubSmart — Project Directory by Aquin Anil</title>
+  <meta name="description" content="Centralized directory of web tools, platforms, and game communities developed by Aquin Anil.">
+  <meta name="theme-color" content="#0b0a08">
+  <link rel="icon" href="icon-light-32x32.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="icon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-icon.png">
+  <link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/fx.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+    <a href="./" class="brand-home" aria-label="HubSmart home">
+      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="currentColor"/><path d="M9 7v16M21 7v16M9 15h12" stroke="var(--paper)" stroke-width="2.5" fill="none"/><circle cx="15" cy="15" r="3.2" fill="var(--accent)"/></svg>
+      <span class="brand-name">HubSmart</span>
+    </a>
+      <a class="brand-by" href="https://v0-aquin.vercel.app/" target="_blank" rel="noopener noreferrer">by Aquin Anil</a>
+    </div>
+
+    <nav class="nav" aria-label="Primary" id="nav">
+      <a href="#overview" data-sec="overview">Overview</a>
+      <a href="#manifesto" data-sec="manifesto">About</a>
+      <a href="#featured" data-sec="featured">Featured</a>
+      <a href="#directory" data-sec="directory">Directory</a>
+      <a href="#apps" data-sec="apps">Apps</a>
+      <i class="nav-ind" id="navInd"></i>
+    </nav>
+
+    <div class="head-actions">
+      <button type="button" class="search-trigger" id="openPalette" aria-label="Search projects" aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
+        <span class="t">Search</span><kbd>⌘K</kbd>
+      </button>
+      <a class="btn sm" href="https://v0-aquin.vercel.app/" target="_blank" rel="noopener noreferrer">Personal Profile <span class="arr">↗</span></a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="mnav-top">
+    <span class="brand-name">HubSmart</span>
+    <button type="button" class="menu-btn" id="menuClose">Close</button>
+  </div>
+  <nav class="mnav-links" aria-label="Mobile">
+    <a href="#overview"><small>01</small>Overview</a>
+    <a href="#manifesto"><small>02</small>About</a>
+    <a href="#featured"><small>03</small>Featured</a>
+    <a href="#directory"><small>04</small>Directory</a>
+    <a href="#apps"><small>05</small>Android Apps</a>
+  </nav>
+  <div class="mnav-foot">
+    <span>Aquin Anil — Developer</span>
+    <a class="btn sm" href="https://v0-aquin.vercel.app/" target="_blank" rel="noopener noreferrer">Profile ↗</a>
+  </div>
+</div>
+
+<main>
+  <!-- ============ OVERVIEW ============ -->
+  <section class="hero" id="overview">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-top mono">
+        <span class="pill"><i class="dot"></i> Project Index · <span data-n="total">10</span> Live Deployments</span>
+        <span>Est. software &amp; infrastructure archive</span>
+      </div>
+
+      <h1 class="hero-title" aria-label="Curated software, infrastructure and web applications built by Aquin Anil.">
+        <span class="ln"><span>Curated software,</span></span>
+        <span class="ln"><span>infrastructure &amp; web</span></span>
+        <span class="ln"><span>applications by <em class="gt">Aquin&nbsp;Anil.</em></span></span>
+      </h1>
+
+      <div class="hero-grid">
+        <div class="hero-lede" data-reveal>
+          <p>HubSmart serves as a unified engineering index for developers, learners, and community members to inspect and launch live web utilities, educational platforms, and Minecraft server portals.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#directory">Explore Directory <span class="arr">↓</span></a>
+            <a class="btn ghost" href="https://v0-aquin.vercel.app/" target="_blank" rel="noopener noreferrer">Personal Profile <span class="arr">↗</span></a>
+          </div>
+        </div>
+
+        <dl class="colophon" data-reveal style="--d:.12s">
+          <div><dt>Maintainer</dt><dd><a class="ulink" href="https://v0-aquin.vercel.app/" target="_blank" rel="noopener noreferrer">Aquin Anil ↗</a></dd></div>
+          <div><dt>Indexed entries</dt><dd><span class="big" data-n="total">10</span><span class="mono" style="color:var(--ink-3)">Projects</span></dd></div>
+          <div><dt>Categories</dt><dd><span class="big" data-n="cats">8</span><span class="mono" style="color:var(--ink-3)">Domains</span></dd></div>
+          <div><dt>Hosting roots</dt><dd id="hosts"></dd></div>
+          <div><dt>Link status</dt><dd><i class="dot ok"></i> Direct external URLs</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+  </section>
+
+  <!-- ============ MANIFESTO ============ -->
+  <section class="manifesto" id="manifesto" aria-label="Manifesto">
+    <div class="wrap"><p class="manifesto-text" id="manifestoText">One maintainer. Every tool <em>live</em>, every link direct. Built to <em>learn</em>, shipped to <em>use</em>, and kept in one place.</p></div>
+    <div class="outline-row" aria-hidden="true"><span>Build ✦ Ship ✦ Learn ✦</span><span>Build ✦ Ship ✦ Learn ✦</span><span>Build ✦ Ship ✦ Learn ✦</span><span>Build ✦ Ship ✦ Learn ✦</span></div>
+    <div class="outline-row rev" aria-hidden="true"><span>Minecraft ✦ AI ✦ Cloud ✦ PDF ✦</span><span>Minecraft ✦ AI ✦ Cloud ✦ PDF ✦</span><span>Minecraft ✦ AI ✦ Cloud ✦ PDF ✦</span><span>Minecraft ✦ AI ✦ Cloud ✦ PDF ✦</span></div>
+  </section>
+
+  <!-- ============ FEATURED ============ -->
+  <section class="section inverse" id="featured">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="no mono" data-reveal>01 / Featured Utilities</p>
+        <h2 data-reveal>Selected <em>web applications</em></h2>
+        <p data-reveal style="--d:.1s">Core interactive tools and cloud utilities available directly in the browser.</p>
+      </div>
+      <div class="bento" id="works"></div>
+    </div>
+  </section>
+
+  <!-- ============ DIRECTORY ============ -->
+  <section id="directory" class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:clamp(28px,4vw,48px)">
+        <p class="no mono" data-reveal>02 / Complete Index</p>
+        <h2 data-reveal>All projects <em>&amp; platforms</em></h2>
+        <p class="dir-count mono" id="counter" aria-live="polite" style="align-self:end">Showing 10 of 10 entries</p>
+      </div>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <div class="wrap">
+        <div class="tool-row">
+          <div class="filter">
+            <label for="filterInput" class="sr-only">Search projects by name, category, description, or URL</label>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
+            <input class="input" id="filterInput" type="text" autocomplete="off" placeholder="Filter by title, category, description, or host…">
+            <kbd id="filterKbd">/</kbd>
+            <button type="button" class="clear" id="filterClear" hidden aria-label="Clear search query">ESC</button>
+          </div>
+          <div class="seg" role="group" aria-label="Directory layout">
+            <button type="button" id="viewList" aria-pressed="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke-linecap="round"/></svg>Index Table
+            </button>
+            <button type="button" id="viewTiles" aria-pressed="false">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>Grid
+            </button>
+          </div>
+        </div>
+        <div class="cats" id="cats" role="tablist" aria-label="Filter projects by category"></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div id="viewTable">
+        <table class="ledger">
+          <thead><tr><th>№</th><th>Project</th><th>Category</th><th>Description</th><th>Host</th><th style="text-align:right">Action</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+      <div class="tiles" id="tiles" hidden></div>
+
+      <div class="empty" id="empty" hidden>
+        <p class="mono" style="color:var(--ink-3)">No matching entries</p>
+        <h3>Nothing <em>matches.</em></h3>
+        <p>Try clearing your search query or switching back to all categories to view every indexed project.</p>
+        <button type="button" class="btn" id="resetFilters">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+  <!-- ============ ANDROID APPS ============ -->
+  <section id="apps" class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:clamp(28px,4vw,48px)">
+        <p class="no mono" data-reveal>03 / Android Apps</p>
+        <h2 data-reveal>Download <em>for Android</em></h2>
+        <p data-reveal style="--d:.1s">Install the apps directly on your phone. Only download files from this page.</p>
+      </div>
+      <div class="apps" id="appGrid"></div>
+      <div class="apps-empty" id="appsEmpty" hidden>
+        <p class="mono">Coming soon</p>
+        <h3>No apps <em>yet.</em></h3>
+        <p>Android downloads will appear here as soon as they are published.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer inverse" style="margin-top:clamp(64px,9vw,128px)">
+  <div class="wrap">
+    <div class="foot-grid">
+      <p class="foot-lede">Every project here is live, linked directly, and built by <em>one maintainer.</em></p>
+      <div class="foot-col">
+        <h4>Index</h4>
+        <a href="#featured">Featured</a>
+        <a href="#directory">Directory</a>
+        <a href="#apps">Android Apps</a>
+        <a href="#overview">Overview</a>
+      </div>
+      <div class="foot-col">
+        <h4>Maintainer</h4>
+        <a href="https://v0-aquin.vercel.app/" target="_blank" rel="noopener noreferrer">Aquin Anil ↗</a>
+        <span style="color:var(--ink-3)" id="footCount">10 Verified Deployments</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><p class="foot-word" aria-hidden="true">HubSmart</p></div>
+  <div class="foot-bar"><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="mono">HubSmart · Project Directory &amp; Software Index</span><span class="mono">© <span id="year">2026</span> Aquin Anil</span></div></div>
+</footer>
+
+<div class="peek" id="peek" aria-hidden="true"><div class="plate" id="peekPlate"></div></div>
+
+<dialog class="palette" id="palette" aria-label="Search projects">
+  <div class="pal-input">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
+    <input id="palInput" type="text" autocomplete="off" placeholder="Jump to a project…" aria-label="Search projects" role="combobox" aria-expanded="true" aria-controls="palList">
+  </div>
+  <div class="pal-list" id="palList" role="listbox"></div>
+  <div class="pal-foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="dot"></i><span id="toastText">Copied URL</span></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/plates.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/fx.js"></script>
+</body>
+</html>

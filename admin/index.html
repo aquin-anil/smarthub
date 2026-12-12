@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — HubSmart</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16150f">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+<!-- ================= EMAIL GATE ================= -->
+<main class="gate" id="gate">
+  <section class="gate-art inverse">
+    <a class="gate-brand" href="../">
+      <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><rect width="30" height="30" fill="currentColor"/><path d="M9 7v16M21 7v16M9 15h12" stroke="var(--paper)" stroke-width="2.5" fill="none"/><circle cx="15" cy="15" r="3.2" fill="var(--accent)"/></svg>
+      <span>HubSmart</span>
+    </a>
+    <div class="gate-copy">
+      <p class="mono" style="color:var(--accent)">Restricted area</p>
+      <h1>Maintainer <em>access.</em></h1>
+      <p class="gate-sub">Enter the administrator Gmail to open the dashboard and manage the project index.</p>
+    </div>
+    <p class="gate-foot mono">HubSmart Admin · v1</p>
+  </section>
+
+  <section class="gate-form">
+    <form id="gateForm" novalidate autocomplete="on">
+      <p class="mono" style="color:var(--ink-3);margin-bottom:14px">Step 1 of 1</p>
+      <h2>Sign in</h2>
+      <div class="field" id="gateField">
+        <label class="lbl" for="gateEmail">Admin Gmail</label>
+        <input class="input big" id="gateEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" autofocus required>
+        <p class="msg" id="gateMsg" role="alert"></p>
+      </div>
+      <button type="submit" class="btn" style="width:100%">Open dashboard <span class="arr">→</span></button>
+      <a class="back ulink" href="../">← Back to HubSmart</a>
+    </form>
+  </section>
+</main>
+
+<!-- ================= DASHBOARD ================= -->
+<div class="app" id="app" hidden>
+  <aside class="rail inverse">
+    <a class="rail-brand" href="../" title="View public site">
+      <svg viewBox="0 0 30 30" width="28" height="28" aria-hidden="true"><rect width="30" height="30" fill="currentColor"/><path d="M9 7v16M21 7v16M9 15h12" stroke="var(--paper)" stroke-width="2.5" fill="none"/><circle cx="15" cy="15" r="3.2" fill="var(--accent)"/></svg>
+      <span>HubSmart</span><small class="mono">Admin</small>
+    </a>
+    <nav class="rail-nav" aria-label="Admin sections">
+      <a href="#overview" data-nav="overview"><i class="mono">01</i><span>Overview</span></a>
+      <a href="#projects" data-nav="projects"><i class="mono">02</i><span>Projects</span></a>
+      <a href="#apps" data-nav="apps"><i class="mono">03</i><span>Android apps</span></a>
+      <a href="#data" data-nav="data"><i class="mono">04</i><span>Data</span></a>
+    </nav>
+    <div class="rail-foot">
+      <p class="mono" id="whoami" title=""></p>
+      <a class="ulink" href="../" target="_blank" rel="noopener">View site ↗</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1 id="viewTitle">Overview</h1>
+      <div class="top-actions">
+        <button type="button" class="btn sm" id="newProject"><span aria-hidden="true">+</span> New project</button>
+        <button type="button" class="btn sm" id="newApp"><span aria-hidden="true">+</span> New app</button>
+        <button type="button" class="btn sm ghost" id="signOut">Sign out</button>
+      </div>
+    </header>
+
+    <!-- Overview -->
+    <section class="view" data-view="overview" aria-labelledby="viewTitle">
+      <div class="greet">
+        <p class="mono" id="today" style="color:var(--ink-3)"></p>
+        <h2 id="greeting">Welcome back.</h2>
+      </div>
+
+      <div class="notice" id="notice"></div>
+
+      <dl class="stats" id="stats"></dl>
+
+      <div class="ov-grid">
+        <div class="ov-col">
+          <div class="ov-head"><h3>Projects by category</h3><span class="mono" id="catTotal"></span></div>
+          <ul class="bars" id="catBars"></ul>
+        </div>
+        <div class="ov-col">
+          <div class="ov-head"><h3>Recently edited</h3><a class="ulink mono" href="#projects">All projects →</a></div>
+          <ol class="recent" id="recent"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="view" data-view="projects" hidden aria-labelledby="viewTitle">
+      <div class="ptools">
+        <div class="field grow">
+          <label class="sr-only" for="pSearch">Search projects</label>
+          <input class="input" id="pSearch" type="search" placeholder="Search name, category or URL…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="sr-only" for="pCat">Category</label>
+          <select class="select" id="pCat"></select>
+        </div>
+        <p class="mono" id="pCount" style="color:var(--ink-3)"></p>
+      </div>
+      <p class="hint" id="reorderHint" hidden>Clear the search and category filter to reorder projects.</p>
+      <div class="table-wrap">
+        <table class="atable">
+          <thead><tr><th>№</th><th>Project</th><th>Category</th><th>Featured</th><th>Edited</th><th style="text-align:right">Actions</th></tr></thead>
+          <tbody id="pBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-a" id="pEmpty" hidden>
+        <h3>No projects <em>found.</em></h3>
+        <p>Nothing matches the current filter.</p>
+      </div>
+    </section>
+
+    <!-- Android apps -->
+    <section class="view" data-view="apps" hidden aria-labelledby="viewTitle">
+      <p class="hint">Paste a direct link to your APK (GitHub Releases, Google Drive, your own host) or a Google Play link. Visitors see changes within seconds.</p>
+      <div class="table-wrap">
+        <table class="atable">
+          <thead><tr><th>№</th><th>App</th><th>Version</th><th>Size</th><th>Edited</th><th style="text-align:right">Actions</th></tr></thead>
+          <tbody id="aBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-a" id="aEmpty" hidden>
+        <h3>No apps <em>yet.</em></h3>
+        <p>Use “New app” to add your first Android download.</p>
+      </div>
+    </section>
+
+    <!-- Data -->
+    <section class="view" data-view="data" hidden aria-labelledby="viewTitle">
+      <div class="data-list">
+        <article class="data-row">
+          <div><p class="mono">A</p><h3>Export</h3></div>
+          <div>
+            <p>Download the current projects and apps as a backup, or copy the project list as code for <code>assets/js/store.js</code>.</p>
+            <div class="row-actions">
+              <button type="button" class="btn sm" id="exportJson">Download projects.json</button>
+              <button type="button" class="btn sm ghost" id="copyCode">Copy as code</button>
+            </div>
+          </div>
+        </article>
+        <article class="data-row">
+          <div><p class="mono">B</p><h3>Import</h3></div>
+          <div>
+            <p>Replace the list with a previously exported <code>projects.json</code>. Entries without a name or valid http(s) URL are skipped.</p>
+            <div class="row-actions">
+              <label class="btn sm ghost" for="importFile" tabindex="0" id="importLbl">Choose file…</label>
+              <input type="file" id="importFile" accept="application/json,.json" class="sr-only">
+            </div>
+          </div>
+        </article>
+        <article class="data-row">
+          <div><p class="mono">C</p><h3>Reset</h3></div>
+          <div>
+            <p>Discard every local change and restore the original ten projects.</p>
+            <div class="row-actions"><button type="button" class="btn sm danger" id="resetAll">Reset to defaults</button></div>
+          </div>
+        </article>
+        <article class="data-row note">
+          <div><p class="mono">D</p><h3>How saving works</h3></div>
+          <div>
+            <p id="saveHow">Edits are saved in <strong>this browser</strong> only. To publish for every visitor: press <strong>Copy as code</strong>, paste it over the <strong>PASTE AREA</strong> in <code>assets/js/store.js</code> (replace everything between the two marker comments), commit, push, redeploy. Sign-in is a Gmail email gate only (convenience, not real security).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= PROJECT DRAWER ================= -->
+<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
+  <form id="projectForm" novalidate>
+    <header class="drawer-head">
+      <div><p class="mono" id="drawerKicker" style="color:var(--accent)">New entry</p><h2 id="drawerTitle">Add project</h2></div>
+      <button type="button" class="x" id="drawerClose" aria-label="Close">✕</button>
+    </header>
+    <div class="drawer-body">
+      <div class="field" data-f="name">
+        <label class="lbl" for="fName">Name</label>
+        <input class="input" id="fName" maxlength="80" placeholder="e.g. Discord Bot Generator" autocomplete="off">
+        <p class="msg"></p>
+      </div>
+      <div class="field" data-f="url">
+        <label class="lbl" for="fUrl">URL</label>
+        <input class="input" id="fUrl" inputmode="url" placeholder="https://example.vercel.app" autocomplete="off">
+        <p class="msg"></p>
+      </div>
+      <div class="field" data-f="category">
+        <label class="lbl" for="fCat">Category</label>
+        <input class="input" id="fCat" list="catList" maxlength="32" placeholder="e.g. Developer Tool" autocomplete="off">
+        <datalist id="catList"></datalist>
+        <p class="msg"></p>
+      </div>
+      <div class="field" data-f="description">
+        <label class="lbl" for="fDesc">Description <i id="descCount">0 / 240</i></label>
+        <textarea class="textarea" id="fDesc" maxlength="240" placeholder="One or two sentences."></textarea>
+        <p class="msg"></p>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label class="lbl" for="fMotif">Illustration</label>
+          <select class="select" id="fMotif"></select>
+        </div>
+        <div class="field">
+          <span class="lbl">Homepage</span>
+          <label class="switch" style="min-height:46px"><input type="checkbox" id="fFeatured"><span class="track"></span><span>Featured</span></label>
+        </div>
+      </div>
+      <div class="plate" id="fPreview" style="border:1px solid var(--rule-2)"></div>
+    </div>
+    <footer class="drawer-foot">
+      <button type="button" class="btn ghost" id="drawerCancel">Cancel</button>
+      <button type="submit" class="btn" id="drawerSave">Save project</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- ================= APP DRAWER ================= -->
+<dialog class="drawer" id="appDrawer" aria-labelledby="appDrawerTitle">
+  <form id="appForm" novalidate>
+    <header class="drawer-head">
+      <div><p class="mono" style="color:var(--accent)">Android app</p><h2 id="appDrawerTitle">Add app</h2></div>
+      <button type="button" class="x" id="appDrawerClose" aria-label="Close">✕</button>
+    </header>
+    <div class="drawer-body">
+      <div class="field" data-f="aname">
+        <label class="lbl" for="aName">App name</label>
+        <input class="input" id="aName" maxlength="80" autocomplete="off">
+        <p class="msg"></p>
+      </div>
+      <div class="field" data-f="aurl">
+        <label class="lbl" for="aUrl">Download link (APK or Google Play)</label>
+        <input class="input" id="aUrl" inputmode="url" placeholder="https://github.com/you/app/releases/download/v1/app.apk" autocomplete="off">
+        <p class="msg"></p>
+      </div>
+      <div class="two">
+        <div class="field"><label class="lbl" for="aVer">Version</label><input class="input" id="aVer" maxlength="24" placeholder="1.0.0" autocomplete="off"></div>
+        <div class="field"><label class="lbl" for="aSize">File size</label><input class="input" id="aSize" maxlength="24" placeholder="12 MB" autocomplete="off"></div>
+      </div>
+      <div class="field" data-f="adesc">
+        <label class="lbl" for="aDesc">Description</label>
+        <textarea class="textarea" id="aDesc" maxlength="240" placeholder="What the app does."></textarea>
+        <p class="msg"></p>
+      </div>
+    </div>
+    <footer class="drawer-foot">
+      <button type="button" class="btn ghost" id="appDrawerCancel">Cancel</button>
+      <button type="submit" class="btn" id="appDrawerSave">Save app</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- ================= CONFIRM ================= -->
+<dialog class="modal" id="confirm" aria-labelledby="cTitle">
+  <div class="modal-body"><h2 id="cTitle">Are you sure?</h2><p id="cBody"></p></div>
+  <div class="modal-actions">
+    <button type="button" class="btn ghost" id="cNo">Cancel</button>
+    <button type="button" class="btn" id="cYes">Confirm</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="dot"></i><span id="toastText"></span></div>
+
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/plates.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
